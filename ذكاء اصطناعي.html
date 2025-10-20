@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>روبوت دردشة VIP - AI علي الجبوري 🦅</title>
+
+<!-- Elfsight AI Chatbot -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background: #0a0a0a;
+  overflow-x: hidden;
+}
+
+/* الروبوت العائم */
+.elfsight-float-chatbot {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 90vh;
+  z-index: 9999;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.9);
+  border: 3px solid #d4af37;
+  background: linear-gradient(145deg, #111, #1a1a1a);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  opacity: 0;
+  animation: slideIn 0.8s forwards;
+}
+
+/* تحريك الظهور */
+@keyframes slideIn {
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* الشعار والاسم */
+.chatbot-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: url('https://j.top4top.io/p_3573rwdmn6.jpg') center center/cover no-repeat;
+  border: 2px solid #d4af37;
+  margin: 20px auto 10px auto;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #d4af37, 0 0 5px rgba(212,175,55,0.4); }
+  to { box-shadow: 0 0 25px #ffd700, 0 0 15px rgba(255,215,0,0.8); }
+}
+
+.chatbot-name {
+  color: #d4af37;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+/* صفحة البداية */
+#splashPage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  color: #d4af37;
+}
+
+#splashPage .chatbot-footer {
+  font-size: 12px;
+  margin-top: 20px;
+  border-top: 1px solid #d4af37;
+  width: 80%;
+  padding-top: 8px;
+}
+
+/* صفحة المحادثة */
+#chatPage {
+  flex: 1;
+  display: none; /* مخفية بالبداية */
+  flex-direction: column;
+}
+
+.chatbot-body {
+  flex: 1;
+  padding: 10px;
+  background: #111;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d4af37 #1a1a1a;
+}
+
+.chatbot-body::-webkit-scrollbar {
+  width: 6px;
+}
+.chatbot-body::-webkit-scrollbar-thumb {
+  background-color: #d4af37;
+  border-radius: 3px;
+}
+
+/* أزرار */
+.chatbot-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 10px;
+  background: #1a1a1a;
+  border-top: 2px solid #d4af37;
+}
+
+.chatbot-buttons button {
+  flex: 1 1 48%;
+  margin: 5px;
+  padding: 12px 0;
+  background: #d4af37;
+  color: #111;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #d4af37;
+}
+
+.chatbot-buttons button:hover {
+  background: #ffd700;
+  box-shadow: 0 0 25px #ffd700;
+  transform: translateY(-3px);
+}
+
+/* أيقونة واتساب منفصلة */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+}
+.whatsapp-float img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+  40% {transform: translateY(-8px);}
+  60% {transform: translateY(-4px);}
+}
+
+/* استجابة الهواتف */
+@media (max-width: 600px) {
+  .elfsight-float-chatbot {
+    width: 100%;
+    bottom: 0;
+    border-radius: 15px 15px 0 0;
+  }
+  .chatbot-logo {
+    width: 60px;
+    height: 60px;
+  }
+  .chatbot-buttons button {
+    flex: 1 1 48%;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .whatsapp-float img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* إخفاء نص Free AI Chatbot Widget */
+.elfsight-app-7f98f85f-833d-4659-8240-d8cf0cc88d09 * {
+    display: none !important;
+}
+</style>
+</head>
+<body>
+
+<!-- الروبوت العائم -->
+<div class="elfsight-float-chatbot" id="vipChatbot">
+  <!-- صفحة البداية -->
+  <div id="splashPage">
+    <div class="chatbot-logo"></div>
+    <div class="chatbot-name">🤖 AI علي الجبوري 🦅</div>
+    <div class="chatbot-footer">
+      &copy; تصميم وتطوير <strong>علي الجبوري 🦅</strong>
+    </div>
+  </div>
+
+  <!-- صفحة المحادثة -->
+  <div id="chatPage">
+    <div class="chatbot-body">
+      <div class="elfsight-app-7f98f85f-833d-4659-8240-d8cf0cc88d09" data-elfsight-app-lazy></div>
+      <p style="color:#d4af37;text-align:center;"><strong>مرحبًا بك!</strong> يمكنك بدء المحادثة الآن 👋</p>
+    </div>
+
+    <div class="chatbot-buttons">
+      <button onclick="startChat()">ابدأ</button>
+      <button onclick="openWhatsApp()">واتساب</button>
+      <button onclick="faqAlert()">الأسئلة</button>
+      <button onclick="changeLang()">اللغة</button>
+    </div>
+  </div>
+</div>
+
+<!-- أيقونة واتساب -->
+<a href="https://wa.me/9647828307442" target="_blank" class="whatsapp-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="واتساب">
+</a>
+
+<script>
+let splash = document.getElementById('splashPage');
+let chat = document.getElementById('chatPage');
+
+// بعد 2 ثانية، الانتقال من صفحة البداية إلى المحادثة
+setTimeout(() => {
+  splash.style.display = 'none';
+  chat.style.display = 'flex';
+}, 2000);
+
+function startChat() {
+  alert('مرحبًا! يمكنك بدء المحادثة داخل الروبوت.');
+}
+function openWhatsApp() {
+  window.open('https://wa.me/9647828307442','_blank');
+}
+function faqAlert() {
+  alert('صفحة الأسئلة الشائعة ستُضاف قريبًا.');
+}
+function changeLang() {
+  alert('ميزة تغيير اللغة قيد التطوير.');
+}
+
+// إخفاء تلقائي بعد 30 ثانية
+let chatbot = document.getElementById('vipChatbot');
+let hideTimeout = setTimeout(() => {
+  chatbot.style.display = 'none';
+}, 30000);
+
+chatbot.addEventListener('mouseenter', () => {
+  chatbot.style.display = 'flex';
+  clearTimeout(hideTimeout);
+  hideTimeout = setTimeout(() => {
+    chatbot.style.display = 'none';
+  }, 30000);
+});
+</script>
+
+</body>
+</html>
